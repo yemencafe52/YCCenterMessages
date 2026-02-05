@@ -55,17 +55,6 @@ namespace YCCenterMessages
             }
         }
 
-        private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            FrmAboutBox frmAboutBox = new FrmAboutBox();
-            frmAboutBox.ShowDialog();
-        }
-
-        private void exitToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
         private void PrintUnReadInfo()
         {
             this.listView1.Items.Clear();

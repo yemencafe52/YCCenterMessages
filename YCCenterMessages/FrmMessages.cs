@@ -26,24 +26,6 @@ namespace YCCenterMessages
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
-        private void PrintUnReadInfo()
-        {
-            this.listView1.Items.Clear();
-            /****************************/
-            List<CMessageInfo> v2 = new List<CMessageInfo>();
-            if (new CMessageService().ReadUnRead(this.userNumber,0,out v2))
-            {
-                foreach (var item in v2)
-                {
-                    DisplayMSG(item.FromUserNumber,item.Msg, item.MsgDate,item.MsgId,item.IsRead);
-                    //if (!(item.IsRead))
-                    //{
-                    //    new CMessageService().MarkAsRead(item.MsgId);
-                    //}
-                }
-            }
-        }
-
         private void PrintMessage()
         {
             this.listView1.Items.Clear();

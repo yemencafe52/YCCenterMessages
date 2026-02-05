@@ -63,7 +63,7 @@ namespace YCCenterMessages
                 " " +
                 "from" +
                 " " +
-                "UserInfo "
+                "UserInfo where userNumber > 1 "
                 );
 
             DataTable dt = new DataTable();

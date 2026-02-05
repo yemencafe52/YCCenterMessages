@@ -57,13 +57,7 @@
         public CMessageController(CSQLServerDb cSQLServerDb)
         {
             this.cSQLServerDb = cSQLServerDb;
-            if (messagems is null)
-            {
-                messagems = new List<CMessageInfo>();
-            }
         }
-
-        private static List<CMessageInfo> messagems;
 
         private static int msgCounter = 0;
         public bool New(CMessageInfo cMessageInfo,out int msgID)
@@ -105,7 +99,6 @@
             if (this.cSQLServerDb.ExecuteQuery(sql, ref dt) > 0)
             {
                 msgID = Convert.ToInt32(dt.Rows[0][0]);
-                messagems.Add(cMessageInfo);
                 res = true;
             }
 
@@ -359,7 +352,10 @@
                 var v2 = v1.GroupBy(p => p.FromUserNumber);
                 foreach (var item in v2)
                 {
-                    count.Add(new CMessagesCount(item.Key, item.Count()));
+                    if (item.Key != 0)
+                    {
+                        count.Add(new CMessagesCount(item.Key, item.Count()));
+                    }
                 }
 
                 res = count.Count > 0 ? true : false;
@@ -378,7 +374,10 @@
                 var v2 = v1.GroupBy(p => p.FromUserNumber);
                 foreach (var item in v2)
                 {
-                    count.Add(new CMessagesCount(item.Key, item.Count()));
+                    if (item.Key != 0)
+                    {
+                        count.Add(new CMessagesCount(item.Key, item.Count()));
+                    }
                 }
 
                 res = count.Count > 0 ? true : false;

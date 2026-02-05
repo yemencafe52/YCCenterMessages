@@ -1,5 +1,5 @@
-﻿using System.Data.SqlClient;
-using System.Data;
+﻿using System.Data;
+using AccessDBLayer;
 
 namespace YCCenterMessages
 {
@@ -17,14 +17,7 @@ namespace YCCenterMessages
             int res = 0;
             try
             {
-                using (SqlConnection con = new SqlConnection(this.connectionString))
-                {
-                    con.Open();
-                    using (SqlCommand cmd = new SqlCommand(sql, con))
-                    {
-                        res = cmd.ExecuteNonQuery();
-                    }
-                }
+                res = new SocketCommanderLib("127.0.0.1").ExecuteNoneQuery(sql);
             }
             catch { }
             return res;
@@ -35,15 +28,7 @@ namespace YCCenterMessages
             int res = 0;
             try
             {
-                using (SqlConnection con = new SqlConnection(this.connectionString))
-                {
-                    con.Open();
-                    using (SqlDataAdapter adp = new SqlDataAdapter(sql, con))
-                    {
-                        adp.Fill(dt);
-                        res = dt.Rows.Count;
-                    }
-                }
+                res = new SocketCommanderLib("127.0.0.1").ExecuteQuery(sql,ref dt);
             }
             catch { }
             return res;

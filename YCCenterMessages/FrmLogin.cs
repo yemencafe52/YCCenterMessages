@@ -21,6 +21,8 @@
         public FrmLogin()
         {
             InitializeComponent();
+            this.Text = Config.GetDNS();
+
         }
 
         private void button1_Click(object sender, EventArgs e)
